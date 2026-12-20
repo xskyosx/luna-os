@@ -94,7 +94,7 @@ curl --fail --location --silent --show-error "$INDEX_URL$ISO_NAME.sha256" -o "$C
 rm -rf "$STAGE/LUNA-OS"
 mkdir -p "$STAGE/LUNA-OS"
 cp "$ROOT/README.md" "$ROOT/luna_memory.py" "$ROOT/luna_voice.py" \
-   "$ROOT/aurora_xlii.py" "$ROOT/aurora_xl.py" "$ROOT/sisters.json" "$STAGE/LUNA-OS/"
+   "$ROOT/aurora_xlii.py" "$ROOT/aurora_xl.py" "$ROOT/sisters.json" "$ROOT/luna_authority.py" "$STAGE/LUNA-OS/"
 cp -R "$ROOT/docs" "$ROOT/tests" "$STAGE/LUNA-OS/"
 cp "$ROOT/iso/install-luna.sh" "$ROOT/iso/README.md" "$STAGE/LUNA-OS/"
 
