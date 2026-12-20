@@ -24,7 +24,7 @@ jobs:
           sudo apt-get install --yes xorriso curl coreutils
       - name: Check project Python files
         run: |
-          python3 -m py_compile luna_memory.py luna_voice.py aurora_xlii.py aurora_xl.py
+          python3 -m py_compile luna_memory.py luna_voice.py luna_authority.py aurora_xlii.py aurora_xl.py
           python3 -m unittest discover -s tests -v
       - name: Build and verify bootable ISO
         run: sh ./iso/build-bootable-iso.sh
