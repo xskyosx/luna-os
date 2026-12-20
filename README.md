@@ -66,6 +66,19 @@ python3 luna_initiative.py context --task-id TASK_ID --json
 
 See [Mission 004C.1 documentation](docs/MISSION_004C1_MEMORY_BRIDGE.md). This is deterministic local retrieval, not an independent language model or autonomous executor.
 
+## Mission 004C.2 — Reflection & Proposal Loop
+
+A reviewable proposal layer connects Sister-owned authority tasks to read-only memory context. It records traceable memory references, excludes private records, and requires written review notes for accepted or declined proposals. It does not execute tasks or change memories.
+
+```sh
+python3 luna_reflection.py propose --task-id TASK_ID
+python3 luna_reflection.py list
+python3 luna_reflection.py review --proposal-id PROPOSAL_ID --decision accepted --notes "Reviewed the references."
+python3 luna_reflection.py status
+```
+
+See [Mission 004C.2 documentation](docs/MISSION_004C2_REFLECTION_LOOP.md). This is a deterministic proposal recorder, not an independent language model or autonomous executor.
+
 ## Project checks
 
 Run the dependency-free unit tests from the repository root:
