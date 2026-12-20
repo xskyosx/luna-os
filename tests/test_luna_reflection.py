@@ -45,6 +45,41 @@ class ReflectionLoopTests(unittest.TestCase):
         self.assertNotIn("Earlier observation notes", json.dumps(proposal))
         self.assertTrue(luna_reflection.verify(state)[0])
 
+    def test_duplicate_pending_proposal_is_reused_and_audited(self):
+        state = luna_reflection.initial_state()
+        first = luna_reflection.create_proposal(
+            state, self.task["id"], self.authority, self.memories
+        )
+        journal_count = len(state["journal"])
+
+        second = luna_reflection.create_proposal(
+            state, self.task["id"], self.authority, self.memories
+        )
+
+        self.assertEqual(second["id"], first["id"])
+        self.assertEqual(len(state["proposals"]), 1)
+        self.assertEqual(len(state["journal"]), journal_count + 1)
+        self.assertEqual(state["journal"][-1]["type"], "duplicate_proposal_prevented")
+        self.assertTrue(luna_reflection.verify(state)[0])
+
+    def test_new_proposal_allowed_after_previous_one_is_reviewed(self):
+        state = luna_reflection.initial_state()
+        first = luna_reflection.create_proposal(
+            state, self.task["id"], self.authority, self.memories
+        )
+        luna_reflection.review_proposal(
+            state, first["id"], "declined", "Reviewed; a revised proposal may be useful later."
+        )
+
+        second = luna_reflection.create_proposal(
+            state, self.task["id"], self.authority, self.memories
+        )
+
+        self.assertNotEqual(second["id"], first["id"])
+        self.assertEqual(len(state["proposals"]), 2)
+        self.assertEqual(second["decision"], "pending")
+        self.assertTrue(luna_reflection.verify(state)[0])
+
     def test_review_requires_notes_and_only_happens_once(self):
         state = luna_reflection.initial_state()
         proposal = luna_reflection.create_proposal(state, self.task["id"], self.authority, self.memories)
