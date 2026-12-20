@@ -54,6 +54,18 @@ python3 luna_authority.py reflect
 python3 luna_authority.py agenda
 ~~~
 
+## Mission 004C.1 — Memory & Initiative Bridge
+
+A read-only bridge connects Authority Manager tasks to relevant First Light memory JSON records. It ranks matches locally, excludes explicitly private/restricted records, and never reads transcripts or changes either engine.
+
+```sh
+python3 luna_initiative.py context --query "Aurora observation"
+python3 luna_initiative.py context --task-id TASK_ID
+python3 luna_initiative.py context --task-id TASK_ID --json
+```
+
+See [Mission 004C.1 documentation](docs/MISSION_004C1_MEMORY_BRIDGE.md). This is deterministic local retrieval, not an independent language model or autonomous executor.
+
 ## Project checks
 
 Run the dependency-free unit tests from the repository root:
