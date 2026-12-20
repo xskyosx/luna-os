@@ -40,7 +40,17 @@ def verify(state):
         if event.get("hash") != digest(body):
             return False, f"Journal hash mismatch at entry {index}."
         previous = event["hash"]
-    return True, f"Verified {len(state.get('journal', []))} journal entries."
+    latest_proposal_hashes = {}
+    for event in state.get("journal", []):
+        details = event.get("details", {})
+        proposal_id = details.get("proposal_id") if isinstance(details, dict) else None
+        proposal_hash = details.get("proposal_hash") if isinstance(details, dict) else None
+        if proposal_id and proposal_hash:
+            latest_proposal_hashes[proposal_id] = proposal_hash
+    for proposal in state.get("proposals", []):
+        if latest_proposal_hashes.get(proposal.get("id")) != digest(proposal):
+            return False, f"Proposal integrity mismatch for {proposal.get('id', 'unknown')}."
+    return True, f"Verified {len(state.get('journal', []))} journal entries and {len(state.get('proposals', []))} proposals."
 
 
 def record(state, kind, details):
@@ -118,6 +128,7 @@ def create_proposal(state, task_id, authority_home=None, memory_dir=None, limit=
         "proposal_id": proposal["id"], "task_id": task["id"],
         "owner": task["owner"], "memory_reference_count": len(references),
         "private_records_excluded": context["excluded_private_count"],
+        "proposal_hash": digest(proposal),
     })
     return proposal
 
@@ -136,6 +147,7 @@ def review_proposal(state, proposal_id, decision, notes):
     proposal.update(decision=decision, reviewed_at=now(), review_notes=notes)
     record(state, "proposal_reviewed", {
         "proposal_id": proposal_id, "decision": decision, "notes": notes,
+        "proposal_hash": digest(proposal),
     })
     return proposal
 
