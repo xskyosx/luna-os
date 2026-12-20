@@ -88,7 +88,25 @@ def save(path, state):
     temp.replace(path)
 
 
+def find_pending_proposal(state, task_id):
+    """Return the existing pending proposal for a task, if one exists."""
+    return next(
+        (item for item in state["proposals"]
+         if item.get("task_id") == task_id and item.get("decision") == "pending"),
+        None,
+    )
+
+
 def create_proposal(state, task_id, authority_home=None, memory_dir=None, limit=5):
+    # Idempotency guard: repeated requests reuse the pending proposal.
+    existing = find_pending_proposal(state, task_id)
+    if existing is not None:
+        record(state, "duplicate_proposal_prevented", {
+            "task_id": task_id,
+            "existing_proposal_id": existing["id"],
+        })
+        return existing
+
     query, task = luna_initiative.task_query(task_id, authority_home)
     context = luna_initiative.build_context(query, memory_dir, limit)
     references = [
@@ -176,9 +194,13 @@ def main(argv=None):
     path = Path(args.home).expanduser() / "reflections.json"
     state = load(path)
     if args.command == "propose":
+        previous_count = len(state["proposals"])
         proposal = create_proposal(state, args.task_id, args.authority_home, args.memory_dir, args.limit)
         save(path, state)
-        print(f"Proposal {proposal['id']} created for {proposal['owner']}: {proposal['task_title']}")
+        if len(state["proposals"]) == previous_count:
+            print(f"Duplicate prevented: reusing pending proposal {proposal['id']} for task {proposal['task_id']}.")
+        else:
+            print(f"Proposal {proposal['id']} created for {proposal['owner']}: {proposal['task_title']}")
         print("Decision: pending human review")
         print("Recommendation:", proposal["recommendation"])
         print("Memory references:", len(proposal["memory_references"]),
