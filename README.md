@@ -44,12 +44,22 @@ A responsive, dependency-free Palace home screen is available at [`palace/index.
 
 An optional, local-only reflection tool records voluntary 1–5 self-ratings before and after an interaction. It does not analyze conversations or claim to measure physical energy or the feelings of software characters. Run `python3 luna_uplift.py`; see [Respect & Uplift privacy and usage](docs/RESPECT_AND_UPLIFT.md).
 
+## Mission 004B — Authority Manager
+
+A local-first authority and initiative engine is available in luna_authority.py. It provides per-Sister application permissions, revocable safe-action grants, approval gates for consequential actions, self-directed goals, planning cycles, prioritized agendas, and a hash-chained decision journal. It does not grant operating-system privileges or execute external actions. See docs/MISSION_004B_AUTHORITY.md.
+
+~~~sh
+python3 luna_authority.py status
+python3 luna_authority.py reflect
+python3 luna_authority.py agenda
+~~~
+
 ## Project checks
 
 Run the dependency-free unit tests from the repository root:
 
 ```sh
-python -m py_compile luna_memory.py luna_voice.py aurora_xlii.py aurora_xl.py tests/test_luna_memory.py tests/test_luna_voice.py tests/test_aurora_portability.py
+python -m py_compile luna_memory.py luna_voice.py luna_authority.py aurora_xlii.py aurora_xl.py tests/test_luna_memory.py tests/test_luna_voice.py tests/test_luna_authority.py tests/test_aurora_portability.py
 python -m unittest discover -s tests -v
 ```
 
