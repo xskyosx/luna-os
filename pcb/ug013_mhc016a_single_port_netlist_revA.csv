@@ -1,0 +1,52 @@
+reference,signal,pin_or_gpio,net_or_action,review_status,notes
+RP2040,GP18_SCK,GP18,SPI_SCLK,proposed,Verify Pico module pin mapping and SPI mode 0
+RP2040,GP19_MOSI,GP19,SPI_MOSI,proposed,Connect to SC16IS752 SI
+RP2040,GP16_MISO,GP16,SPI_MISO,proposed,Connect to SC16IS752 SO
+RP2040,GP17_CS_N,GP17,SPI_CS_N,proposed,Active-low chip select
+RP2040,GP20_IRQ,GP20,UART_IRQ_N,proposed,Open-drain active-low IRQ; external 1k pull-up to 3V3 per NXP datasheet
+RP2040,GP21_ARM,GP21,ARM_GATE,proposed,External pulldown keeps hardware inhibit inactive during reset
+RP2040,GP22_BRIDGE_RESET,GP22,BRIDGE_RESET_N,proposed,External pulldown/reset strategy must be checked against RP2040 startup and SC16IS752 reset polarity
+SC16IS752IPW,RTSA,1,RTSA_RAW,verified pin number,NXP TSSOP-28 SPI pin map
+SC16IS752IPW,CTSA,2,3V3 via pull-up,proposed,Unused active-low CTS input; ensure Auto-CTS disabled or use defined inactive level
+SC16IS752IPW,TXA,3,UART_TX_A,verified pin number,NXP TSSOP-28 SPI pin map
+SC16IS752IPW,RXA,4,UART_RX_A,verified pin number,NXP TSSOP-28 SPI pin map
+SC16IS752IPW,RESET,5,BRIDGE_RESET_N,verified pin number,Active-low reset; verify timing and pull network
+SC16IS752IPW,XTAL1,6,CLOCK_XTAL1,design choice pending,Crystal across XTAL1/XTAL2 with calculated load network OR external clock into XTAL1 with XTAL2 open; do not mix
+SC16IS752IPW,XTAL2,7,CLOCK_XTAL2,design choice pending,Crystal configuration only; leave open for externally driven XTAL1
+SC16IS752IPW,VDD,8,+3V3,verified pin number,Local 100nF decoupling close to pin plus bulk rail decoupling as needed
+SC16IS752IPW,SPI,9,GND,verified pin number,LOW selects SPI interface
+SC16IS752IPW,CS,10,SPI_CS_N,verified pin number,Active-low chip select
+SC16IS752IPW,SI,11,SPI_MOSI,verified pin number,Serial data input
+SC16IS752IPW,SO,12,SPI_MISO,verified pin number,Serial data output
+SC16IS752IPW,SCLK,13,SPI_SCLK,verified pin number,SPI clock
+SC16IS752IPW,VSS,14,GND,verified pin number,Ground pin; do not omit
+SC16IS752IPW,IRQ,15,UART_IRQ_N,verified pin number,Open-drain active-low; external pull-up required
+SC16IS752IPW,CTSB,16,+3V3 via pull-up,proposed,Unused active-low channel-B CTS input; ensure Auto-CTS-B disabled
+SC16IS752IPW,RTSB,17,NC_TESTPOINT_OPTION,verified pin number,Unused channel-B RTS output; do not connect to DE; monitor only if useful
+SC16IS752IPW,GPIO0_DSRB,18,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+SC16IS752IPW,GPIO1_DTRB,19,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+SC16IS752IPW,GPIO2_CDB,20,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+SC16IS752IPW,GPIO3_RIB,21,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+SC16IS752IPW,VSS,22,GND,verified pin number,Second ground pin; explicitly include in schematic
+SC16IS752IPW,TXB,23,NC,verified pin number,Unused channel-B UART output
+SC16IS752IPW,RXB,24,NC_OR_DEFINED_INPUT,review required,Unused channel-B UART input; confirm recommended unused-input treatment in datasheet
+SC16IS752IPW,GPIO4_DSRA,25,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+SC16IS752IPW,GPIO5_DTRA,26,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+SC16IS752IPW,GPIO6_CDA,27,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+SC16IS752IPW,GPIO7_RIA,28,NC_OR_DEFINED_GPIO,review required,Configure as input or assign an explicit function; avoid uncontrolled floating output state
+MAX3485E,RO,1,UART_RX_A,verified pin number,Receiver output to SC16IS752 RXA
+MAX3485E,/RE,2,PORT_CTRL,verified pin number,Active-low receiver enable
+MAX3485E,DE,3,PORT_CTRL,verified pin number,Active-high driver enable
+MAX3485E,DI,4,UART_TX_A,verified pin number,Driver input from SC16IS752 TXA
+MAX3485E,GND,5,GND,verified pin number,Ground
+MAX3485E,A,6,RS485_A,verified pin number,Connector polarity must be documented consistently
+MAX3485E,B,7,RS485_B,verified pin number,Connector polarity must be documented consistently
+MAX3485E,VCC,8,+3V3,verified pin number,Local 100nF decoupling
+74LVC08A,1A,1,RTSA_RAW,verified package pin mapping,First AND input
+74LVC08A,1B,2,ARM_GATE,verified package pin mapping,Hardware arm inhibit
+74LVC08A,1Y,3,ARMED_RTS,verified package pin mapping,First-stage AND output
+74LVC08A,2A,4,ARMED_RTS,verified package pin mapping,Second-stage AND input
+74LVC08A,2B,5,BRIDGE_RESET_N,verified package pin mapping,Second-stage reset inhibit
+74LVC08A,2Y,6,PORT_CTRL,verified package pin mapping,Drives both MAX3485E DE and /RE
+74LVC08A,GND,7,GND,verified package pin mapping,Ground
+74LVC08A,VCC,14,+3V3,verified package pin mapping,Supply; local decoupling
