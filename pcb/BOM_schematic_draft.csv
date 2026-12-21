@@ -1,0 +1,14 @@
+RefDes,Qty,Proposed MPN / class,Footprint / package,Function,Status
+U1,1,Raspberry Pi Pico module,Module_RaspberryPi_Pico (verify library version),Supervisor MCU,Proposed module; confirm physical pin map
+U2-U5,4,NXP SC16IS752IPW,TSSOP-28 4.4 mm body,Two UARTs each; shared SPI,MPN/package confirmed from NXP datasheet
+U6-U13,8,Analog Devices MAX3485EESA+T,SOIC-8 narrow,3.3 V half-duplex RS-485; -40 to +85 C,MPN/package/temp grade confirmed from ADI datasheet
+Y1,1,14.7456 MHz 3.3 V CMOS oscillator,TBD,Shared UART reference clock,Proposed frequency; exact MPN and fanout validation open
+U14,1,5 V to 3.3 V buck regulator >=500 mA preliminary target,TBD,External 3V3 rail,Not selected; current/thermal budget required
+D1-D8,8,RS-485-rated TVS protection device,TBD,Port transient protection,Select clamp voltage/capacitance and layout
+J1-J8,8,3-pin differential connector,TBD,GND reference / A / B,Exact connector and pinout to verify
+RTERM1-RTERM8,8,120 ohm resistor plus jumper/switch,0805 plus jumper,Selectable end termination,Enable only at physical bus ends
+RBIAS1-RBIAS2,2,Resistor network plus enable jumper,TBD,Optional single-point idle bias,Values depend on topology and receiver fail-safe analysis
+CDEC1-CDEC12,12+,100 nF local bypass capacitors,0603 or 0805,IC decoupling,Place adjacent to supply pins
+CBULK,4+,Bulk capacitors,TBD,Local rail energy storage,Size after transient/current analysis
+F1,1,Input fuse or resettable protection,TBD,5 V input protection,Select after power budget
+TP1-TPn,as needed,Test points,THT/SMT,Power/SPI/UART/DE/RE/RS-485 debug,Add accessible probe pads
