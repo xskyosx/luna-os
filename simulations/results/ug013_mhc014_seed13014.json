@@ -1,0 +1,24 @@
+{
+  "experiment": "UG-013 MHC-014",
+  "model": "abstract graph routing with congestion and packet-loss proxies",
+  "seed_range": [0, 19],
+  "grid": [20, 20],
+  "batches_per_seed": 12,
+  "flows_per_batch": 40,
+  "results": {
+    "4-neighbor|random-15%": {"attempts":480,"delivered":425.75,"delivery_ratio":0.8869791667,"mean_latency_units":23.8660345359,"p95_latency_units":47.15,"mean_hops":13.5240542403,"energy_proxy_per_delivered_packet":13.5240542403,"path_loss_count":52.55,"failed_nodes":58.05},
+    "8-neighbor|random-15%": {"attempts":480,"delivered":471.4,"delivery_ratio":0.9820833333,"mean_latency_units":15.424198316,"p95_latency_units":28.1955039483,"mean_hops":9.4456231653,"energy_proxy_per_delivered_packet":11.1791435701,"path_loss_count":8.6,"failed_nodes":58.05},
+    "8-neighbor+bridges|random-15%": {"attempts":480,"delivered":472.7,"delivery_ratio":0.9847916667,"mean_latency_units":14.2942210715,"p95_latency_units":26.3660212666,"mean_hops":8.4489525744,"energy_proxy_per_delivered_packet":10.2557335969,"path_loss_count":7.3,"failed_nodes":58.05},
+    "4-neighbor|vertical-stripe-15%": {"attempts":480,"delivered":240,"delivery_ratio":0.5,"mean_latency_units":12.7924277404,"p95_latency_units":25.4275,"mean_hops":9.4689814365,"energy_proxy_per_delivered_packet":9.4689814365,"path_loss_count":3.2,"failed_nodes":60},
+    "8-neighbor|vertical-stripe-15%": {"attempts":480,"delivered":240.75,"delivery_ratio":0.5015625,"mean_latency_units":10.0457417607,"p95_latency_units":20.6122958083,"mean_hops":7.2270877211,"energy_proxy_per_delivered_packet":8.1786671309,"path_loss_count":2.45,"failed_nodes":60},
+    "8-neighbor+bridges|vertical-stripe-15%": {"attempts":480,"delivered":468.9,"delivery_ratio":0.976875,"mean_latency_units":14.9350969425,"p95_latency_units":28.5905757468,"mean_hops":8.0530700377,"energy_proxy_per_delivered_packet":9.9732875951,"path_loss_count":11.1,"failed_nodes":60}
+  },
+  "limitations": [
+    "Not a semiconductor or magnetic-hole device model.",
+    "Not a physical PCB signal-integrity or thermal model.",
+    "Latency and energy are relative dimensionless proxies, not seconds or joules.",
+    "Bridge links are ideal logical edges; physical cable/wire cost is not modeled.",
+    "Faults are static during each traffic run; hot-swap lifecycle is not simulated here.",
+    "The stripe is a simplified three-column cut set."
+  ]
+}
