@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+<rect width="1000" height="760" fill="#101827"/>
+<text x="500" y="38" text-anchor="middle" fill="#f8fafc" font-family="Arial" font-size="25" font-weight="bold">UG-013 MHC-014 • Eight-Port Mesh Gateway PCB</text>
+<text x="500" y="65" text-anchor="middle" fill="#cbd5e1" font-family="Arial" font-size="14">100 × 80 mm concept • proposed 4-layer board • not fabrication-ready</text>
+<rect x="150" y="100" width="700" height="550" rx="18" fill="#174b3e" stroke="#d1fae5" stroke-width="4"/>
+<g stroke="#2d6b58" stroke-width="1">
+<path d="M180 130H820M180 170H820M180 210H820M180 250H820M180 290H820M180 330H820M180 370H820M180 410H820M180 450H820M180 490H820M180 530H820M180 570H820M180 610H820"/>
+<path d="M200 120V630M240 120V630M280 120V630M320 120V630M360 120V630M400 120V630M440 120V630M480 120V630M520 120V630M560 120V630M600 120V630M640 120V630M680 120V630M720 120V630M760 120V630M800 120V630"/>
+</g>
+<rect x="390" y="300" width="220" height="150" rx="8" fill="#263b57" stroke="#dbeafe" stroke-width="3"/>
+<text x="500" y="340" text-anchor="middle" fill="white" font-family="Arial" font-size="22" font-weight="bold">RP2040 Pico</text>
+<text x="500" y="368" text-anchor="middle" fill="#dbeafe" font-family="Arial" font-size="14">Gateway / route manager</text>
+<text x="500" y="392" text-anchor="middle" fill="#dbeafe" font-family="Arial" font-size="13">SPI • IRQ • watchdog</text>
+<text x="500" y="416" text-anchor="middle" fill="#dbeafe" font-family="Arial" font-size="13">8 serial links</text>
+<g fill="#31516d" stroke="#bfdbfe" stroke-width="2">
+<rect x="315" y="180" width="145" height="60" rx="6"/><rect x="540" y="180" width="145" height="60" rx="6"/>
+<rect x="315" y="500" width="145" height="60" rx="6"/><rect x="540" y="500" width="145" height="60" rx="6"/>
+</g>
+<g fill="white" font-family="Arial" font-size="14" text-anchor="middle">
+<text x="387" y="205">SC16IS752 #1</text><text x="612" y="205">SC16IS752 #2</text>
+<text x="387" y="525">SC16IS752 #3</text><text x="612" y="525">SC16IS752 #4</text>
+</g>
+<g fill="#663d58" stroke="#fbcfe8" stroke-width="2">
+<rect x="175" y="125" width="100" height="44" rx="5"/><rect x="450" y="112" width="100" height="44" rx="5"/>
+<rect x="725" y="125" width="100" height="44" rx="5"/><rect x="790" y="330" width="100" height="44" rx="5"/>
+<rect x="725" y="580" width="100" height="44" rx="5"/><rect x="450" y="600" width="100" height="44" rx="5"/>
+<rect x="175" y="580" width="100" height="44" rx="5"/><rect x="110" y="330" width="100" height="44" rx="5"/>
+</g>
+<g fill="white" font-family="Arial" font-size="12" text-anchor="middle">
+<text x="225" y="143">MAX3485 P0</text><text x="500" y="130">MAX3485 P1</text><text x="775" y="143">MAX3485 P2</text><text x="840" y="348">MAX3485 P3</text>
+<text x="775" y="598">MAX3485 P4</text><text x="500" y="618">MAX3485 P5</text><text x="225" y="598">MAX3485 P6</text><text x="160" y="348">MAX3485 P7</text>
+</g>
+<g fill="#e2e8f0" stroke="#0f172a" stroke-width="2">
+<rect x="182" y="180" width="86" height="28" rx="4"/><rect x="457" y="165" width="86" height="28" rx="4"/>
+<rect x="732" y="180" width="86" height="28" rx="4"/><rect x="895" y="338" width="28" height="86" rx="4"/>
+<rect x="732" y="645" width="86" height="28" rx="4"/><rect x="457" y="650" width="86" height="28" rx="4"/>
+<rect x="182" y="645" width="86" height="28" rx="4"/><rect x="77" y="338" width="28" height="86" rx="4"/>
+</g>
+<g fill="#0f172a" font-family="Arial" font-size="11" text-anchor="middle">
+<text x="225" y="198">J1 G/A/B</text><text x="500" y="183">J2 G/A/B</text><text x="775" y="198">J3 G/A/B</text><text x="909" y="383">J4 G/A/B</text>
+<text x="775" y="663">J5 G/A/B</text><text x="500" y="668">J6 G/A/B</text><text x="225" y="663">J7 G/A/B</text><text x="91" y="383">J8 G/A/B</text>
+</g>
+<g stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 5" fill="none">
+<path d="M225 210L390 320M500 195L470 300M775 210L610 320M890 380L610 360M775 645L610 440M500 645L500 450M225 645L390 440M110 380L390 360"/>
+</g>
+<text x="500" y="710" text-anchor="middle" fill="#fef3c7" font-family="Arial" font-size="14">Eight-direction logical port ring • 4 dual-UART bridges • 8 differential transceivers</text>
+<text x="500" y="735" text-anchor="middle" fill="#cbd5e1" font-family="Arial" font-size="12">Placement illustration only: select exact footprints, complete schematic, routing, ERC/DRC and EMC review.</text>
+</svg>

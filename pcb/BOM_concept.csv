@@ -1,0 +1,12 @@
+RefDes,Qty,Proposed part/class,Function,Status / note
+U1,1,Raspberry Pi Pico (RP2040 module),Supervisor MCU,Development module; confirm header footprint
+U2-U5,4,SC16IS752 dual UART bridge,8 UART channels over SPI,Verify package and SPI address straps
+U6-U13,8,MAX3485 3.3 V RS-485 transceiver,One half-duplex differential port each,Verify package and RTS/DE wiring
+U14,1,3.3 V regulator >=500 mA design target,Dedicated bridge/transceiver rail,Select after current and thermal budget
+D1-D8,8,2-line ESD protection array,Protect A/B at external ports,Select RS-485-rated low-capacitance part
+J1-J8,8,3-pin JST-GH or equivalent,GND / A / B neighbor links,Confirm pitch latch and current rating
+RTERM1-RTERM8,8,120 ohm resistor plus jumper/switch,Selectable end-of-line termination,Enable only at physical bus ends
+RBIAS1-RBIAS2,2,Bias resistor network plus enable jumper,Single-point idle bias,Do not enable at every node
+CDEC,12+,100 nF local bypass capacitors,IC decoupling,One close to each IC plus bulk near rail
+F1,1,Resettable fuse / input protection,5 V input protection,Choose to match USB and power budget
+TP1-TPn,as needed,Test points,Power SPI UART and DE signals,Include accessible probe pads
