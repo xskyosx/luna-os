@@ -1,0 +1,10 @@
+RefDes,X_mm,Y_mm,Rotation_deg,Placement intent
+U1 Pico module,50,40,0,Center; USB connector accessible at board edge
+U2 SC16IS752,28,24,0,Upper-left dual UART bridge
+U3 SC16IS752,72,24,0,Upper-right dual UART bridge
+U4 SC16IS752,28,58,0,Lower-left dual UART bridge
+U5 SC16IS752,72,58,0,Lower-right dual UART bridge
+U6-U13 MAX3485,per port,per port,0,Place adjacent to each external port connector
+J1-J8,edge positions,per SVG,varies,Perimeter ports in octagonal direction order
+U14 regulator,88,40,0,Near 5 V input; provide copper for thermal spreading
+D1-D8 ESD,adjacent to J1-J8,per SVG,varies,Place between connector and transceiver
