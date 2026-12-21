@@ -1,0 +1,122 @@
+{
+  "experiment": "UG-013 MHC-013 Self-Reorganizing Octagonal Architecture",
+  "seed": 13013,
+  "network": {
+    "random_10": {
+      "4-neighbor": {
+        "largest_component_pct": 99.9687,
+        "gateway_connected_pct": 99.0625,
+        "trials": 400
+      },
+      "8-neighbor": {
+        "largest_component_pct": 99.9994,
+        "gateway_connected_pct": 99.875,
+        "trials": 400
+      }
+    },
+    "random_20": {
+      "4-neighbor": {
+        "largest_component_pct": 99.5367,
+        "gateway_connected_pct": 90.9792,
+        "trials": 400
+      },
+      "8-neighbor": {
+        "largest_component_pct": 99.98,
+        "gateway_connected_pct": 98.5417,
+        "trials": 400
+      }
+    },
+    "random_30": {
+      "4-neighbor": {
+        "largest_component_pct": 95.4613,
+        "gateway_connected_pct": 72.5208,
+        "trials": 400
+      },
+      "8-neighbor": {
+        "largest_component_pct": 99.8773,
+        "gateway_connected_pct": 93.625,
+        "trials": 400
+      }
+    },
+    "stripe_10": {
+      "4-neighbor": {
+        "largest_component_pct": 76.7778,
+        "gateway_connected_pct": 53.75,
+        "trials": 400
+      },
+      "8-neighbor": {
+        "largest_component_pct": 76.5463,
+        "gateway_connected_pct": 54.125,
+        "trials": 400
+      }
+    },
+    "stripe_20": {
+      "4-neighbor": {
+        "largest_component_pct": 76.6771,
+        "gateway_connected_pct": 54.375,
+        "trials": 400
+      },
+      "8-neighbor": {
+        "largest_component_pct": 77.1042,
+        "gateway_connected_pct": 53.875,
+        "trials": 400
+      }
+    },
+    "stripe_30": {
+      "4-neighbor": {
+        "largest_component_pct": 75.7381,
+        "gateway_connected_pct": 53.25,
+        "trials": 400
+      },
+      "8-neighbor": {
+        "largest_component_pct": 74.369,
+        "gateway_connected_pct": 53.75,
+        "trials": 400
+      }
+    },
+    "stripe_with_tile_bridges": {
+      "10": {
+        "largest_component_pct": 100,
+        "gateway_connected_pct": 100,
+        "mean_added_long_range_links": 35.93,
+        "trials": 400
+      },
+      "20": {
+        "largest_component_pct": 100,
+        "gateway_connected_pct": 100,
+        "mean_added_long_range_links": 33.35,
+        "trials": 400
+      },
+      "30": {
+        "largest_component_pct": 100,
+        "gateway_connected_pct": 100,
+        "mean_added_long_range_links": 29.9,
+        "trials": 400
+      }
+    }
+  },
+  "module_lifecycle": {
+    "cycles": 100,
+    "candidate_modules_accepted": 96,
+    "candidate_modules_quarantined": 4,
+    "damage_events": 2,
+    "repairs_completed": 2,
+    "unrepaired_at_end": 0,
+    "maximum_repair_queue": 0,
+    "online_modules_at_end": 96,
+    "abstract_memory_units_at_end": 4800,
+    "assumptions": {
+      "candidate_acceptance_probability": 0.98,
+      "per_module_per_cycle_damage_probability": 0.0005,
+      "repair_capacity_modules_per_cycle": 2,
+      "abstract_memory_units_per_module": 50
+    }
+  },
+  "limitations": [
+    "All growth, acceptance, damage, repair, and memory-capacity rates are hypothetical.",
+    "The 8-neighbor mesh is a square-grid Moore neighborhood, not physical octagon tiling.",
+    "Tile bridges are abstract long-range links; wire length, routing delay, energy, and fabrication are not modeled.",
+    "Stripe failures are simplified full-height damaged bands; real fault shapes and correlated failures vary.",
+    "No bacterial cellulose growth, DNA storage, semiconductor behavior, magnetic transport, or quartz response is simulated."
+  ]
+}
