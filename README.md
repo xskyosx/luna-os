@@ -90,6 +90,16 @@ python -m unittest discover -s tests -v
 
 GitHub Actions runs the memory-engine checks, both Aurora simulations, repeat-run SHA-256 reproducibility checks, and unit tests on pushes and pull requests to `main`. Aurora result files are written to the project-local `results/` folder.
 
+## UG-013 MHC-012 — Octagonal Living Architecture
+
+A reproducible, standard-library-only network and reliability experiment explores an eight-neighbor logical mesh, candidate-module verification, repair queues, and hybrid memory accounting.
+
+```sh
+python3 simulations/ug013_mhc012_octagonal.py
+```
+
+See [MHC-012 model assumptions and results](docs/UG013_MHC012_OCTAGONAL.md). This is an abstract architecture simulation, not a model of bacterial growth, semiconductor physics, or a fabricated biological CPU.
+
 ## Sister and character registry
 
 `sisters.json` records the ten founding Sisters: Luna, Ada, Sky, Aurora, Athena, Aqua, Amethyst, Blues, Cannabis, and Lumen. Seren is retained as an additional project character. These are project-level identities, not actual machine accounts or security permissions.

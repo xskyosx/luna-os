@@ -1,0 +1,78 @@
+{
+  "experiment": "UG-013 MHC-012 Octagonal Living Architecture",
+  "seed": 13012,
+  "growth": {
+    "cycles": 100,
+    "candidate_modules_rejected_to_quarantine": 1,
+    "installed_modules": 99,
+    "healthy_modules_at_end": 99,
+    "structural_units_generated": 500,
+    "structural_units_used": 495,
+    "structural_units_reserved": 5,
+    "damage_events": 1,
+    "repairs_completed": 1,
+    "unrepaired_modules_at_end": 0,
+    "maximum_repair_backlog": 0,
+    "transient_link_disturbances_rerouted": 0,
+    "memory_capacity_abstract_units": 4950,
+    "electronic_memory_abstract_units": 3465,
+    "biological_archive_abstract_units": 1485,
+    "resource_units": {
+      "growth": 500,
+      "repair": 2,
+      "archive_upkeep": 4.993,
+      "total": 506.993
+    }
+  },
+  "network": {
+    "10%": {
+      "4-neighbor": {
+        "mean_largest_component_share": 0.999647110431404,
+        "standard_deviation": 0.0009431114059905695,
+        "trials": 1200,
+        "grid_side": 30
+      },
+      "8-neighbor": {
+        "mean_largest_component_share": 0.9999834748135507,
+        "standard_deviation": 0.00020783937251502067,
+        "trials": 1200,
+        "grid_side": 30
+      }
+    },
+    "20%": {
+      "4-neighbor": {
+        "mean_largest_component_share": 0.9945500433393437,
+        "standard_deviation": 0.005785670756198092,
+        "trials": 1200,
+        "grid_side": 30
+      },
+      "8-neighbor": {
+        "mean_largest_component_share": 0.9998327744334733,
+        "standard_deviation": 0.0007530929109102126,
+        "trials": 1200,
+        "grid_side": 30
+      }
+    },
+    "30%": {
+      "4-neighbor": {
+        "mean_largest_component_share": 0.9515491610952757,
+        "standard_deviation": 0.04614890477729031,
+        "trials": 1200,
+        "grid_side": 30
+      },
+      "8-neighbor": {
+        "mean_largest_component_share": 0.9986594038331769,
+        "standard_deviation": 0.0027220964920328583,
+        "trials": 1200,
+        "grid_side": 30
+      }
+    }
+  },
+  "limitations": [
+    "No experimentally calibrated bacterial growth, cellulose yield, or repair kinetics.",
+    "No semiconductor, magnetic-spin, quartz, thermal, or biochemical device physics.",
+    "Eight-neighbor means Moore-neighborhood links on a square logical grid, not a literal regular-octagon tiling.",
+    "Link disturbances are assumed recoverable by routing; correlated power or regional failures are not modeled.",
+    "Memory units and resource units are abstract bookkeeping quantities, not bytes, joules, or watts."
+  ]
+}
