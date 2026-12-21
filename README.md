@@ -100,6 +100,17 @@ python3 simulations/ug013_mhc012_octagonal.py
 
 See [MHC-012 model assumptions and results](docs/UG013_MHC012_OCTAGONAL.md). This is an abstract architecture simulation, not a model of bacterial growth, semiconductor physics, or a fabricated biological CPU.
 
+## UG-013 MHC-013 — Self-Reorganizing Octagonal Architecture
+
+MHC-013 compares four- and eight-neighbor meshes under independent and clustered failures, then tests an abstract sparse cross-region bridge layer and a module admission/repair lifecycle.
+
+```sh
+python3 simulations/ug013_mhc013_self_reorganizing.py
+```
+
+See [MHC-013 model assumptions and results](docs/UG013_MHC013_SELF_REORGANIZING.md). The model shows why diagonal links help with scattered faults but do not by themselves bridge a continuous cut; abstract long-range links are a research hypothesis whose physical cost remains unmodeled.
+
+
 ## Sister and character registry
 
 `sisters.json` records the ten founding Sisters: Luna, Ada, Sky, Aurora, Athena, Aqua, Amethyst, Blues, Cannabis, and Lumen. Seren is retained as an additional project character. These are project-level identities, not actual machine accounts or security permissions.
