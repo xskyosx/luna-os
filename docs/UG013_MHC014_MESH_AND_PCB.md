@@ -42,8 +42,8 @@ Delivery ratio includes unreachable pairs and the toy packet-loss process. It is
 
 ### Functional blocks
 - Raspberry Pi Pico / RP2040 supervisory MCU.
-- Four SC16IS752 dual-UART bridge ICs, providing eight serial channels over shared SPI.
-- Eight MAX3485 3.3 V half-duplex RS-485 transceivers, one per neighbor port.
+- Four NXP SC16IS752IPW dual-UART bridge ICs in TSSOP-28, providing eight serial channels over shared SPI.
+- Eight Analog Devices MAX3485EESA+T 3.3 V half-duplex RS-485 transceivers in SOIC-8, one per neighbor port.
 - Eight 3-pin differential connectors, J1–J8.
 - One ESD protection array per external port (exact part selection open).
 - Switchable 120 Ω termination per port; enable only at physical bus ends.
@@ -64,7 +64,7 @@ P0 North, P1 North-East, P2 East, P3 South-East, P4 South, P5 South-West, P6 Wes
 Use twisted-pair cable for A/B and consistent polarity. For the first bench prototype, use short cables, a common reference ground, and conservative data rates. Review protection, isolation, grounding, and EMC before field wiring.
 
 ### Half-duplex control
-Each SC16IS752 UART connects to one MAX3485. UART RTS controls both DE and active-low /RE: RTS low means driver off/receiver on; RTS high means driver on/receiver off. Verify exact chip mode, RTS polarity, and turnaround timing against selected datasheets. Firmware needs collision detection/retry behavior.
+Each SC16IS752 UART connects to one MAX3485. UART RTS controls both DE and active-low /RE. Configure SC16IS752 automatic RS-485 RTS direction mode with RTS polarity inversion enabled: transmit must produce RTS high (DE=1, /RE=1); idle/receive must produce RTS low (DE=0, /RE=0). Verify the register setup and turnaround timing against the NXP datasheet and bench-test one channel before scaling. Firmware needs collision detection/retry behavior.
 
 ### Power and safety
 - 5 V input through the Pico USB/power path.
@@ -87,3 +87,8 @@ Each SC16IS752 UART connects to one MAX3485. UART RTS controls both DE and activ
 python3 simulations/ug013_mhc014_mesh_routing.py > simulations/results/ug013_mhc014_seed13014.json
 ```
 No third-party Python packages are required.
+
+
+## Schematic design draft (2026-12-21)
+
+The simulation source was independently rerun and all six committed result sets reproduced to the reported precision. A pin-level schematic design draft and updated candidate-MPN BOM are now in `pcb/UG013_MHC014_SCHEMATIC_DESIGN.md` and `pcb/BOM_schematic_draft.csv`. These are not yet a native KiCad schematic or a routed board. Exact regulator, oscillator, TVS, connector, termination/bias implementation, power budget, ERC/DRC and physical routing remain open.
