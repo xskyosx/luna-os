@@ -17,7 +17,15 @@ button,a{font:inherit}button{color:inherit}.shell{width:min(100%,1120px);margin:
 @media(max-width:760px){.hero{grid-template-columns:1fr}.clock-card{min-height:140px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}.hero-main{min-height:190px}}
 @media(min-width:761px) and (max-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:380px){.chip.optional{display:none}.shell{padding-left:12px;padding-right:12px}.tile{min-height:112px;padding:12px}}
-.compact .tile{min-height:96px;padding:11px}.compact .grid{gap:8px}html[data-reduced-motion=true] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.compact .tile{min-height:96px;padding:11px}
+/* Fold-aware workspace: adapt when Android exposes two viewport segments, with a wide-screen fallback. */
+body.fold-spanned .shell{width:100%;max-width:1480px;padding-left:clamp(18px,3vw,42px);padding-right:clamp(18px,3vw,42px)}
+body.fold-spanned .hero{grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr)}
+body.fold-spanned .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+body.fold-spanned .lower{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr)}
+body.fold-spanned .tile{min-height:138px}
+@media(min-width:900px) and (min-aspect-ratio:1/1){body:not(.fold-spanned) .shell{max-width:1360px}body:not(.fold-spanned) .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fold-hint{font-size:10px;color:var(--muted);letter-spacing:.04em}.compact .grid{gap:8px}html[data-reduced-motion=true] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -36,7 +44,7 @@ button,a{font:inherit}button{color:inherit}.shell{width:min(100%,1120px);margin:
  <a class="tile" href="../palace/index.html"><span class="tile-icon">✧</span><span><strong>Sisters’ Palace</strong><small>Ten Sisters · Dream Forge</small></span></a>
  <a class="tile" href="https://github.com/xskyosx/luna-os" target="_blank" rel="noopener"><span class="tile-icon">⌘</span><span><strong>Project Source</strong><small>GitHub repository</small></span></a>
  <a class="tile" href="../"><span class="tile-icon">◈</span><span><strong>LUNA OS</strong><small>Project home</small></span></a>
- <button class="tile" id="gallery" type="button"><span class="tile-icon">▧</span><span><strong>Gallery</strong><small>Artwork module · coming next</small></span></button>
+ <button class="tile" id="gallery" type="button"><span class="tile-icon">▧</span><span><strong>Gallery</strong><small>Offline albums · favorites</small></span></button>
  <button class="tile" id="terminal" type="button"><span class="tile-icon">⌁</span><span><strong>Developer bay</strong><small>Local diagnostics</small></span></button>
  <button class="tile" id="settings" type="button"><span class="tile-icon">⚙</span><span><strong>Preferences</strong><small>Display &amp; install</small></span></button>
  <a class="tile" href="README.md"><span class="tile-icon">▤</span><span><strong>Quick start</strong><small>Install instructions</small></span></a>
@@ -47,11 +55,11 @@ button,a{font:inherit}button{color:inherit}.shell{width:min(100%,1120px);margin:
   <div><div class="status-row"><span>Application shell</span><strong>ONLINE</strong></div><div class="bar"><i></i></div></div>
   <div><div class="status-row"><span>Network dependency</span><strong>NONE FOR CORE UI</strong></div><div class="bar"><i style="width:100%"></i></div></div>
   <div><div class="status-row"><span>Device battery API</span><strong id="battery">Checking support…</strong></div></div>
-  <div><div class="status-row"><span>Storage</span><strong>Browser-managed</strong></div></div>
+  <div><div class="status-row"><span>Storage</span><strong>On-device gallery DB</strong></div></div>
  </div><p class="note">This page reports only browser capabilities. It does not claim root access, kernel control, or native Android system status.</p></div>
  <div class="panel"><h3>Quick controls</h3><div class="quick"><button type="button" id="glow" aria-pressed="true">✧ Ambient glow</button><button type="button" id="compact" aria-pressed="false">▦ Compact layout</button><button type="button" id="motion" aria-pressed="false">◌ Reduce motion</button></div><p class="note" id="control-note" aria-live="polite">Preferences are stored on this device only.</p></div>
 </section>
-<footer class="footer"><span>AURÉLIA OS · FIRST LIGHT · BUILD 0.1.0</span><span>Offline-first concept · no analytics · no remote account</span></footer>
+<footer class="footer"><span>AURÉLIA OS · FIRST LIGHT · BUILD 0.3.0</span><span>Offline-first concept · no analytics · no remote account</span></footer>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog"><div class="eyebrow">AURÉLIA OS</div><h2 id="modal-title">Module</h2><p id="modal-copy"></p><button type="button" id="close-modal">Close</button></div></div>
 <script>
@@ -64,6 +72,10 @@ document.addEventListener('keydown',event=>{const target=event.target;const typi
 function tick(){const now=new Date();$('clock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(now);$('date').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(now)}
 tick();setInterval(tick,15000);
 $('device').textContent=/Android/i.test(navigator.userAgent)?'Android · Fold-ready':'Fold-ready web shell';
+// The Window Segments API is experimental and not present in every WebView. Use it when available; otherwise retain the fluid breakpoint layout.
+function updateFoldLayout(){let segments=[];try{if(typeof window.getWindowSegments==='function')segments=window.getWindowSegments()}catch(_error){}const spanned=Array.isArray(segments)&&segments.length>1;document.body.classList.toggle('fold-spanned',spanned);const device=$('device');if(spanned){device.textContent='Fold · dual-screen layout'}else if(window.matchMedia('(min-width: 900px)').matches){device.textContent=/Android/i.test(navigator.userAgent)?'Android · wide workspace':'Wide workspace'}else{device.textContent=/Android/i.test(navigator.userAgent)?'Android · compact workspace':'Fold-ready web shell'}}
+updateFoldLayout();window.addEventListener('resize',updateFoldLayout,{passive:true});window.addEventListener('orientationchange',updateFoldLayout,{passive:true});
+
 $('battery').textContent=('getBattery' in navigator)?'Available (permission/browser dependent)':'Not exposed by this browser';
 if('getBattery' in navigator){navigator.getBattery().then(b=>{$('battery').textContent=Math.round(b.level*100)+'%'+(b.charging?' · charging':'')}).catch(()=>{$('battery').textContent='Unavailable'});}
 let deferred=null;
@@ -72,7 +84,7 @@ $('install').addEventListener('click',async()=>{if(!deferred)return;deferred.pro
 const modal=$('modal');function show(title,copy){$('modal-title').textContent=title;$('modal-copy').textContent=copy;modal.classList.add('open');$('close-modal').focus()}
 $('close-modal').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
 $('gallery').addEventListener('click',()=>{location.href='gallery.html'});
-$('terminal').addEventListener('click',()=>show('Developer bay','First Light diagnostics: app shell loaded; service worker registration is attempted; no root, shell, or kernel permissions are requested. Build 0.1.0.'));
+$('terminal').addEventListener('click',()=>{location.href='developer.html'});
 $('settings').addEventListener('click',()=>show('Preferences','Use the quick controls on this screen to adjust ambient glow, compact layout, and reduced motion. These choices stay in this browser.'));
 $('about').addEventListener('click',()=>show('About AURÉLIA OS','AURÉLIA OS is an experimental, offline-first interface concept. It is not a custom ROM, firmware image, or replacement Android operating system.'));
 const controls=[['glow','glow',true],['compact','compact',false],['motion','motion',false]];
@@ -80,7 +92,7 @@ controls.forEach(([id,key,initial])=>{const btn=$(id);let state=localStorage.get
 if(localStorage.getItem('aurelia-compact')==='true')document.body.classList.add('compact');
 if(localStorage.getItem('aurelia-glow')==='false')document.body.style.background='var(--bg)';
 if(localStorage.getItem('aurelia-motion')==='true')document.documentElement.dataset.reducedMotion='true';
-let taps=0,timer; $('sigil').addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=7){taps=0;show('Hidden diagnostics unlocked','You found the First Light developer easter egg. Version 0.1.0 · channel: experimental · mode: local-first.')}})
+let taps=0,timer; $('sigil').addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=7){taps=0;show('Hidden diagnostics unlocked','You found the First Light developer easter egg. Version 0.3.0 · channel: experimental · mode: local-first.')}})
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 })();
 </script>
