@@ -34,6 +34,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Compile/target SDK: 35
 - Java/Kotlin target: 17
 - UI: responsive bundled HTML, adapting to the available WebView width
+- Workspace: offline module search, live result count, and `/` keyboard shortcut to focus search
 - Gallery: Android document/photo picker, previewed locally in the app session
 
 ## Privacy and permissions
