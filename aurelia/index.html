@@ -17,7 +17,7 @@ button,a{font:inherit}button{color:inherit}.shell{width:min(100%,1120px);margin:
 @media(max-width:760px){.hero{grid-template-columns:1fr}.clock-card{min-height:140px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}.hero-main{min-height:190px}}
 @media(min-width:761px) and (max-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:380px){.chip.optional{display:none}.shell{padding-left:12px;padding-right:12px}.tile{min-height:112px;padding:12px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.compact .tile{min-height:96px;padding:11px}.compact .grid{gap:8px}html[data-reduced-motion=true] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -71,10 +71,10 @@ $('terminal').addEventListener('click',()=>show('Developer bay','First Light dia
 $('settings').addEventListener('click',()=>show('Preferences','Use the quick controls on this screen to adjust ambient glow, compact layout, and reduced motion. These choices stay in this browser.'));
 $('about').addEventListener('click',()=>show('About AURÉLIA OS','AURÉLIA OS is an experimental, offline-first interface concept. It is not a custom ROM, firmware image, or replacement Android operating system.'));
 const controls=[['glow','glow',true],['compact','compact',false],['motion','motion',false]];
-controls.forEach(([id,key,initial])=>{const btn=$(id);let state=localStorage.getItem('aurelia-'+key);state=state===null?initial:state==='true';btn.setAttribute('aria-pressed',String(state));btn.addEventListener('click',()=>{state=!state;btn.setAttribute('aria-pressed',String(state));localStorage.setItem('aurelia-'+key,String(state));if(key==='glow')document.body.style.background=state?'radial-gradient(ellipse at 50% -12%,#233552 0,transparent 46%),radial-gradient(ellipse at 95% 50%,#30254b55 0,transparent 42%),var(--bg)':'var(--bg)';if(key==='compact')document.body.classList.toggle('compact',state);if(key==='motion')document.documentElement.style.setProperty('--motion',state?'0':'1');$('control-note').textContent='Saved '+key+' preference locally.'})});
+controls.forEach(([id,key,initial])=>{const btn=$(id);let state=localStorage.getItem('aurelia-'+key);state=state===null?initial:state==='true';btn.setAttribute('aria-pressed',String(state));btn.addEventListener('click',()=>{state=!state;btn.setAttribute('aria-pressed',String(state));localStorage.setItem('aurelia-'+key,String(state));if(key==='glow')document.body.style.background=state?'radial-gradient(ellipse at 50% -12%,#233552 0,transparent 46%),radial-gradient(ellipse at 95% 50%,#30254b55 0,transparent 42%),var(--bg)':'var(--bg)';if(key==='compact')document.body.classList.toggle('compact',state);if(key==='motion')document.documentElement.dataset.reducedMotion=String(state);$('control-note').textContent='Saved '+key+' preference locally.'})});
 if(localStorage.getItem('aurelia-compact')==='true')document.body.classList.add('compact');
 if(localStorage.getItem('aurelia-glow')==='false')document.body.style.background='var(--bg)';
-if(localStorage.getItem('aurelia-motion')==='true')document.documentElement.style.setProperty('--motion','0');
+if(localStorage.getItem('aurelia-motion')==='true')document.documentElement.dataset.reducedMotion='true';
 let taps=0,timer; $('sigil').addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=7){taps=0;show('Hidden diagnostics unlocked','You found the First Light developer easter egg. Version 0.1.0 · channel: experimental · mode: local-first.')}})
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 })();
