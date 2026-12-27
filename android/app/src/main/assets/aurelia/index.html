@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="AURELIA OS — an offline-first mobile command deck for Galaxy Fold devices.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>AURÉLIA OS · First Light</title>
+<style>
+:root{color-scheme:dark;--bg:#07090f;--glass:#111722;--glass2:#172130;--line:#2d3a4d;--ink:#edf3ff;--muted:#94a3b8;--silver:#dbe6f4;--blue:#8bbcff;--violet:#b6a2ff;--mint:#8ce4c5;--amber:#f2c987;--radius:22px}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -12%,#233552 0,transparent 46%),radial-gradient(ellipse at 95% 50%,#30254b55 0,transparent 42%),var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,a{font:inherit}button{color:inherit}.shell{width:min(100%,1120px);margin:auto;padding:20px clamp(14px,3vw,30px) 34px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.sigil{width:46px;height:46px;flex:none;border:1px solid #8bbcff66;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#263b59,#111827);box-shadow:0 0 32px #6faaff22;color:var(--silver);font-size:24px}.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:800}.brand h1{font-size:17px;letter-spacing:.13em;margin:1px 0 0}.brand h1 span{color:var(--silver)}.top-right{display:flex;align-items:center;gap:8px}.chip{border:1px solid var(--line);background:#0e1520b8;padding:7px 10px;border-radius:999px;color:var(--muted);font-size:11px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;box-shadow:0 0 10px #8ce4c5}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:14px;margin-bottom:14px}.hero-main,.clock-card,.panel,.tile{border:1px solid var(--line);background:linear-gradient(145deg,#182333eF,#0e141feF);border-radius:var(--radius);box-shadow:0 18px 50px #0005}.hero-main{padding:clamp(20px,4vw,34px);position:relative;overflow:hidden;min-height:210px}.hero-main:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #8bbcff22;border-radius:50%;right:-65px;top:-90px;box-shadow:0 0 0 22px #8bbcff08,0 0 0 48px #8bbcff05}.hero-main h2{font-size:clamp(28px,6vw,48px);line-height:1.02;letter-spacing:-.045em;margin:12px 0}.hero-main p{color:var(--muted);max-width:48ch;margin:0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.action{border:1px solid #5c78a0;background:#21334b;padding:10px 14px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:13px}.action.primary{background:linear-gradient(120deg,#385b86,#283a57);border-color:#8bbcff88}.clock-card{padding:22px;display:flex;flex-direction:column;justify-content:space-between}.clock{font-size:clamp(32px,6vw,48px);font-variant-numeric:tabular-nums;letter-spacing:-.05em}.date{color:var(--muted);font-size:13px}.device-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.device-line strong{color:var(--silver);font-weight:650}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 2px 11px}.section-head h3{margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase}.section-head span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.tile{min-height:126px;padding:15px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s,border-color .16s;background:linear-gradient(145deg,#151f2d,#0d131d)}.tile:hover,.tile:focus-visible{transform:translateY(-2px);border-color:#8bbcff88;outline:none}.tile-icon{font-size:23px;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#25364c;color:var(--silver)}.tile strong{display:block;font-size:13px;margin-top:13px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.tile.disabled{opacity:.62;cursor:default}.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}.panel{padding:18px}.panel h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}.status-list{display:grid;gap:12px}.status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}.status-row span{color:var(--muted)}.status-row strong{font-weight:650;color:var(--silver);text-align:right}.bar{height:5px;border-radius:99px;background:#283445;overflow:hidden;margin-top:6px}.bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#648fc2,#b6a2ff);border-radius:99px}.note{font-size:11px;color:var(--muted);margin:12px 0 0}.quick{display:flex;gap:8px;flex-wrap:wrap}.quick button{background:#182436;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px}.quick button[aria-pressed=true]{border-color:#8bbcff;background:#233b59}.footer{margin:24px 2px 0;display:flex;justify-content:space-between;gap:12px;color:#74849b;font-size:10px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#02040acc;display:none;place-items:center;padding:18px;z-index:5}.modal.open{display:grid}.dialog{width:min(100%,460px);border:1px solid #526987;background:#101a28;border-radius:20px;padding:22px;box-shadow:0 24px 90px #000b}.dialog h2{margin:0 0 8px;font-size:20px}.dialog p{color:var(--muted);font-size:13px}.dialog button{margin-top:10px;background:#263b59;border:1px solid #7897bd;border-radius:11px;padding:9px 14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.clock-card{min-height:140px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}.hero-main{min-height:190px}}
+@media(min-width:761px) and (max-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){.chip.optional{display:none}.shell{padding-left:12px;padding-right:12px}.tile{min-height:112px;padding:12px}}
+.compact .tile{min-height:96px;padding:11px}.compact .grid{gap:8px}html[data-reduced-motion=true] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="sigil" id="sigil" title="AURELIA OS">✧</div><div><div class="eyebrow">First Light · Mobile Edition</div><h1>AURÉLIA <span>OS</span></h1></div></div>
+ <div class="top-right"><div class="chip"><i class="dot"></i>LOCAL MODE</div><div class="chip optional" id="install-state">PWA READY</div></div>
+</header>
+<section class="hero">
+ <div class="hero-main"><div class="eyebrow">Your personal command deck</div><h2>Welcome back<br>to the quiet future.</h2><p>An offline-first home for tools, creativity, and the AURÉLIA project. Designed to feel at home on the Galaxy Z Fold.</p><div class="hero-actions"><a class="action primary" href="#apps">⌘ &nbsp; Open workspace</a><button class="action" id="install" type="button" hidden>＋ Install app</button></div></div>
+ <div class="clock-card"><div><div class="eyebrow">Local time</div><div class="clock" id="clock">--:--</div><div class="date" id="date">Loading date…</div></div><div class="device-line"><span>DEVICE</span><strong id="device">Fold-ready web shell</strong></div></div>
+</section>
+<div class="section-head" id="apps"><h3>Workspace</h3><span>Launch a module</span></div>
+<section class="grid" aria-label="Workspace modules">
+ <a class="tile" href="../palace/index.html"><span class="tile-icon">✧</span><span><strong>Sisters’ Palace</strong><small>Ten Sisters · Dream Forge</small></span></a>
+ <a class="tile" href="https://github.com/xskyosx/luna-os" target="_blank" rel="noopener"><span class="tile-icon">⌘</span><span><strong>Project Source</strong><small>GitHub repository</small></span></a>
+ <a class="tile" href="../"><span class="tile-icon">◈</span><span><strong>LUNA OS</strong><small>Project home</small></span></a>
+ <button class="tile" id="gallery" type="button"><span class="tile-icon">▧</span><span><strong>Gallery</strong><small>Artwork module · coming next</small></span></button>
+ <button class="tile" id="terminal" type="button"><span class="tile-icon">⌁</span><span><strong>Developer bay</strong><small>Local diagnostics</small></span></button>
+ <button class="tile" id="settings" type="button"><span class="tile-icon">⚙</span><span><strong>Preferences</strong><small>Display &amp; install</small></span></button>
+ <a class="tile" href="README.md"><span class="tile-icon">▤</span><span><strong>Quick start</strong><small>Install instructions</small></span></a>
+ <button class="tile" id="about" type="button"><span class="tile-icon">ⓘ</span><span><strong>About AURÉLIA</strong><small>Build information</small></span></button>
+</section>
+<section class="lower">
+ <div class="panel"><h3>System overview</h3><div class="status-list">
+  <div><div class="status-row"><span>Application shell</span><strong>ONLINE</strong></div><div class="bar"><i></i></div></div>
+  <div><div class="status-row"><span>Network dependency</span><strong>NONE FOR CORE UI</strong></div><div class="bar"><i style="width:100%"></i></div></div>
+  <div><div class="status-row"><span>Device battery API</span><strong id="battery">Checking support…</strong></div></div>
+  <div><div class="status-row"><span>Storage</span><strong>Browser-managed</strong></div></div>
+ </div><p class="note">This page reports only browser capabilities. It does not claim root access, kernel control, or native Android system status.</p></div>
+ <div class="panel"><h3>Quick controls</h3><div class="quick"><button type="button" id="glow" aria-pressed="true">✧ Ambient glow</button><button type="button" id="compact" aria-pressed="false">▦ Compact layout</button><button type="button" id="motion" aria-pressed="false">◌ Reduce motion</button></div><p class="note" id="control-note" aria-live="polite">Preferences are stored on this device only.</p></div>
+</section>
+<footer class="footer"><span>AURÉLIA OS · FIRST LIGHT · BUILD 0.1.0</span><span>Offline-first concept · no analytics · no remote account</span></footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog"><div class="eyebrow">AURÉLIA OS</div><h2 id="modal-title">Module</h2><p id="modal-copy"></p><button type="button" id="close-modal">Close</button></div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+function tick(){const now=new Date();$('clock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(now);$('date').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(now)}
+tick();setInterval(tick,15000);
+$('device').textContent=/Android/i.test(navigator.userAgent)?'Android · Fold-ready':'Fold-ready web shell';
+$('battery').textContent=('getBattery' in navigator)?'Available (permission/browser dependent)':'Not exposed by this browser';
+if('getBattery' in navigator){navigator.getBattery().then(b=>{$('battery').textContent=Math.round(b.level*100)+'%'+(b.charging?' · charging':'')}).catch(()=>{$('battery').textContent='Unavailable'});}
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false;$('install-state').textContent='INSTALL AVAILABLE'});
+$('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true});
+const modal=$('modal');function show(title,copy){$('modal-title').textContent=title;$('modal-copy').textContent=copy;modal.classList.add('open');$('close-modal').focus()}
+$('close-modal').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+$('gallery').addEventListener('click',()=>show('AURÉLIA Gallery','The Gallery module is reserved for the Sisters’ artwork collection. The next milestone will add a local image grid and import flow without uploading your pictures.'));
+$('terminal').addEventListener('click',()=>show('Developer bay','First Light diagnostics: app shell loaded; service worker registration is attempted; no root, shell, or kernel permissions are requested. Build 0.1.0.'));
+$('settings').addEventListener('click',()=>show('Preferences','Use the quick controls on this screen to adjust ambient glow, compact layout, and reduced motion. These choices stay in this browser.'));
+$('about').addEventListener('click',()=>show('About AURÉLIA OS','AURÉLIA OS is an experimental, offline-first interface concept. It is not a custom ROM, firmware image, or replacement Android operating system.'));
+const controls=[['glow','glow',true],['compact','compact',false],['motion','motion',false]];
+controls.forEach(([id,key,initial])=>{const btn=$(id);let state=localStorage.getItem('aurelia-'+key);state=state===null?initial:state==='true';btn.setAttribute('aria-pressed',String(state));btn.addEventListener('click',()=>{state=!state;btn.setAttribute('aria-pressed',String(state));localStorage.setItem('aurelia-'+key,String(state));if(key==='glow')document.body.style.background=state?'radial-gradient(ellipse at 50% -12%,#233552 0,transparent 46%),radial-gradient(ellipse at 95% 50%,#30254b55 0,transparent 42%),var(--bg)':'var(--bg)';if(key==='compact')document.body.classList.toggle('compact',state);if(key==='motion')document.documentElement.dataset.reducedMotion=String(state);$('control-note').textContent='Saved '+key+' preference locally.'})});
+if(localStorage.getItem('aurelia-compact')==='true')document.body.classList.add('compact');
+if(localStorage.getItem('aurelia-glow')==='false')document.body.style.background='var(--bg)';
+if(localStorage.getItem('aurelia-motion')==='true')document.documentElement.dataset.reducedMotion='true';
+let taps=0,timer; $('sigil').addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=7){taps=0;show('Hidden diagnostics unlocked','You found the First Light developer easter egg. Version 0.1.0 · channel: experimental · mode: local-first.')}})
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+})();
+</script>
+</body>
+</html>
