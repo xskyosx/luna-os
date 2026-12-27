@@ -85,7 +85,9 @@ class MainActivity : ComponentActivity() {
                 if (::webView.isInitialized && webView.canGoBack()) {
                     webView.goBack()
                 } else {
-                    finish()
+                    // A home activity should return to the previous app/task,
+                    // rather than destroying the launcher task on Back.
+                    moveTaskToBack(true)
                 }
             }
         })
