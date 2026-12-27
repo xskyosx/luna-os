@@ -66,7 +66,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 $('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true});
 const modal=$('modal');function show(title,copy){$('modal-title').textContent=title;$('modal-copy').textContent=copy;modal.classList.add('open');$('close-modal').focus()}
 $('close-modal').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
-$('gallery').addEventListener('click',()=>show('AURÉLIA Gallery','The Gallery module is reserved for the Sisters’ artwork collection. The next milestone will add a local image grid and import flow without uploading your pictures.'));
+$('gallery').addEventListener('click',()=>{location.href='gallery.html'});
 $('terminal').addEventListener('click',()=>show('Developer bay','First Light diagnostics: app shell loaded; service worker registration is attempted; no root, shell, or kernel permissions are requested. Build 0.1.0.'));
 $('settings').addEventListener('click',()=>show('Preferences','Use the quick controls on this screen to adjust ambient glow, compact layout, and reduced motion. These choices stay in this browser.'));
 $('about').addEventListener('click',()=>show('About AURÉLIA OS','AURÉLIA OS is an experimental, offline-first interface concept. It is not a custom ROM, firmware image, or replacement Android operating system.'));
