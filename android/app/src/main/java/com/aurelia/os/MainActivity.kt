@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
             val entries = activity.packageManager.queryIntentActivities(query, 0)
                 .asSequence()
                 .filter { it.activityInfo.packageName != activity.packageName }
+                .distinctBy { it.activityInfo.packageName }
                 .map { info ->
                     val label = info.loadLabel(activity.packageManager).toString()
                     JSONObject()
@@ -78,12 +79,14 @@ class MainActivity : ComponentActivity() {
             val launchIntent = activity.packageManager.getLaunchIntentForPackage(packageName)
                 ?: return false
             launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            return try {
-                activity.startActivity(launchIntent)
-                true
-            } catch (_: Exception) {
-                false
+            activity.runOnUiThread {
+                try {
+                    activity.startActivity(launchIntent)
+                } catch (_: Exception) {
+                    // The app may be disabled or removed between lookup and launch.
+                }
             }
+            return true
         }
     }
 
