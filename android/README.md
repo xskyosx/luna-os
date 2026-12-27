@@ -40,7 +40,11 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 The app intentionally declares no INTERNET, storage, camera, microphone, contacts, accessibility, device-admin, or root permissions. Gallery access is initiated by the user through Android's system document picker. Selected image URIs are passed to the WebView for local preview; no upload endpoint exists.
 
-The app is not a custom ROM, firmware, system launcher replacement, or privileged system app. It cannot modify One UI or Samsung firmware.
+The app is not a custom ROM, firmware, or privileged system app. It cannot modify One UI or Samsung firmware.
+
+## Use AURÉLIA as the Android home launcher
+
+The Android activity is registered both as a normal app entry and as a HOME activity. After installing, open Android Settings → Apps → Choose default apps → Home app (wording varies by One UI version), then select **AURÉLIA OS**. You can still open AURÉLIA from the app drawer. To switch back, choose One UI Home in the same setting.
 
 ## Current scope
 
