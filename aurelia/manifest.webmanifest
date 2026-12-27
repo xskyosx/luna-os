@@ -1,0 +1,20 @@
+{
+  "id": "./index.html",
+  "name": "AURÉLIA OS · First Light",
+  "short_name": "AURÉLIA",
+  "description": "Offline-first mobile command deck for Galaxy Fold devices.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07090f",
+  "theme_color": "#080b12",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
