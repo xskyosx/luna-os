@@ -39,8 +39,9 @@ body.fold-spanned .tile{min-height:138px}
  <div class="clock-card"><div><div class="eyebrow">Local time</div><div class="clock" id="clock">--:--</div><div class="date" id="date">Loading date…</div></div><div class="device-line"><span>DEVICE</span><strong id="device">Fold-ready web shell</strong></div></div>
 </section>
 <div class="section-head" id="apps"><h3>Workspace</h3><span>Launch a module</span></div>
-<div class="app-tools"><input class="app-search" id="app-search" type="search" placeholder="Search modules… (press /)" aria-label="Search workspace modules" autocomplete="off"><span class="app-count" id="app-count" aria-live="polite">8 modules</span></div>
+<div class="app-tools"><input class="app-search" id="app-search" type="search" placeholder="Search modules… (press /)" aria-label="Search workspace modules" autocomplete="off"><span class="app-count" id="app-count" aria-live="polite">9 modules</span></div>
 <section class="grid" aria-label="Workspace modules">
+ <a class="tile" href="apps.html"><span class="tile-icon">▦</span><span><strong>App drawer</strong><small>Installed Android apps</small></span></a>
  <a class="tile" href="../palace/index.html"><span class="tile-icon">✧</span><span><strong>Sisters’ Palace</strong><small>Ten Sisters · Dream Forge</small></span></a>
  <a class="tile" href="https://github.com/xskyosx/luna-os" target="_blank" rel="noopener"><span class="tile-icon">⌘</span><span><strong>Project Source</strong><small>GitHub repository</small></span></a>
  <a class="tile" href="../"><span class="tile-icon">◈</span><span><strong>LUNA OS</strong><small>Project home</small></span></a>
@@ -59,7 +60,7 @@ body.fold-spanned .tile{min-height:138px}
  </div><p class="note">This page reports only browser capabilities. It does not claim root access, kernel control, or native Android system status.</p></div>
  <div class="panel"><h3>Quick controls</h3><div class="quick"><button type="button" id="glow" aria-pressed="true">✧ Ambient glow</button><button type="button" id="compact" aria-pressed="false">▦ Compact layout</button><button type="button" id="motion" aria-pressed="false">◌ Reduce motion</button></div><p class="note" id="control-note" aria-live="polite">Preferences are stored on this device only.</p></div>
 </section>
-<footer class="footer"><span>AURÉLIA OS · FIRST LIGHT · BUILD 0.3.0</span><span>Offline-first concept · no analytics · no remote account</span></footer>
+<footer class="footer"><span>AURÉLIA OS · FIRST LIGHT · BUILD 0.4.0</span><span>Offline-first concept · no analytics · no remote account</span></footer>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog"><div class="eyebrow">AURÉLIA OS</div><h2 id="modal-title">Module</h2><p id="modal-copy"></p><button type="button" id="close-modal">Close</button></div></div>
 <script>
@@ -92,7 +93,7 @@ controls.forEach(([id,key,initial])=>{const btn=$(id);let state=localStorage.get
 if(localStorage.getItem('aurelia-compact')==='true')document.body.classList.add('compact');
 if(localStorage.getItem('aurelia-glow')==='false')document.body.style.background='var(--bg)';
 if(localStorage.getItem('aurelia-motion')==='true')document.documentElement.dataset.reducedMotion='true';
-let taps=0,timer; $('sigil').addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=7){taps=0;show('Hidden diagnostics unlocked','You found the First Light developer easter egg. Version 0.3.0 · channel: experimental · mode: local-first.')}})
+let taps=0,timer; $('sigil').addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,1800);if(taps>=7){taps=0;show('Hidden diagnostics unlocked','You found the First Light developer easter egg. Version 0.4.0 · channel: experimental · mode: local-first.')}})
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 })();
 </script>
